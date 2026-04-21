@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISRO - Interactive Space Exploration</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+
+</head>
+
+<body class="min-h-screen bg-black text-gray-200 font-sans">
+
+  <!-- Navigation Bar -->
+  <nav class="bg-black p-4 sticky top-0 z-50 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+      <img class="isro-img" src="isro.webp" alt="ISRO Logo" />
+      <div class="hidden md:flex space-x-6">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#missions" class="nav-link">Missions</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <button class="md:hidden text-white" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-black p-4">
+      <a href="#home" class="block py-2 nav-link">Home</a>
+      <a href="#missions" class="block py-2 nav-link">Missions</a>
+      <a href="#research" class="block py-2 nav-link">Research</a>
+      <a href="#about" class="block py-2 nav-link">About</a>
+      <a href="#contact" class="block py-2 nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative h-screen bg-cover bg-center flex items-center justify-center text-center px-6"
+    style="background-image: url('ch3.png');">
+    <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+    <div class="relative z-10 animate-float max-w-2xl mx-auto">
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Explore the Cosmos with ISRO</h1>
+      <p class="text-lg md:text-xl text-gray-300 mb-6">
+        Pioneering space exploration and innovation for a better future.
+      </p>
+      <a href="/missions.html"
+        class="bg-black border border-gray-600 text-white px-6 py-3 rounded-full hover:bg-gray-800 transition">
+        Discover Missions
+      </a>
+    </div>
+  </section>
+
+  <!-- GSLV-F15 Launch Section -->
+  <section id="gslv-f15" class="relative w-full h-[80vh] overflow-hidden">
+    <img id="gslv" src="gslv.png" alt="GSLV-F15 Launch"
+      class="absolute inset-0 w-full h-full object-cover opacity-90" />
+    <div class="relative z-10 flex items-center h-full bg-black bg-opacity-50 px-6 md:px-60">
+      <div class="text-left animate-fade-in space-y-4 ml-6 md:ml-16">
+        <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight transition duration-700 ease-in-out">
+          GSLV-F15
+        </h2>
+        <p class="text-2xl md:text-3xl text-gray-300 transition duration-700 ease-in-out">
+          NVS-02 Mission
+        </p>
+        <button onclick="openModal()"
+          class="inline-block mt-4 border border-white text-white font-medium px-6 py-3 rounded-full hover:bg-white hover:text-black transition-all duration-300 ease-in-out">
+          Watch Replay
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div id="videoModal"
+    class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden items-center justify-center transition-opacity duration-300">
+    <div class="relative w-full max-w-4xl px-4">
+      <video id="replayVideo" class="w-full rounded" controls autoplay>
+        <source src="GSLV-F15.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-white text-3xl font-bold">&times;</button>
+    </div>
+  </div>
+  <section class="bg-[#0a0f1a] py-12 px-4 md:px-16 text-white">
+    <h2 class="text-3xl font-semibold mb-8 border-b-2 border-gray-700 pb-2">Latest News</h2>
+
+    <div class="space-y-4">
+
+      <!-- News Item 1 -->
+      <div class="bg-[#111827] rounded-xl overflow-hidden">
+        <button onclick="toggleNews(this)"
+          class="w-full flex justify-between items-center p-4 hover:bg-[#1f2937] transition-all duration-300">
+          <p class="text-left text-lg font-medium">
+            Indian Navy and ISRO gear up for Welldeck Recovery for Gaganyaan
+          </p>
+          <span class="arrow transition-transform duration-300">&#x25BC;</span>
+        </button>
+        <div class="news-content hidden px-4 pb-4 text-gray-300 text-sm">
+          Recovery rehearsals with Indian Navy play a crucial role in the upcoming Gaganyaan mission.
+        </div>
+      </div>
+
+      <!-- News Item 2 -->
+      <div class="bg-[#111827] rounded-xl overflow-hidden">
+        <button onclick="toggleNews(this)"
+          class="w-full flex justify-between items-center p-4 hover:bg-[#1f2937] transition-all duration-300">
+          <p class="text-left text-lg font-medium">
+            PSLV-C59/PROBA-3 Mission successfully deploys ESA’s satellites with precision
+          </p>
+          <span class="arrow transition-transform duration-300">&#x25BC;</span>
+        </button>
+        <div class="news-content hidden px-4 pb-4 text-gray-300 text-sm">
+          ISRO achieves precision orbit insertion, meeting all mission parameters for PSLV-C59.
+        </div>
+      </div>
+
+      <!-- News Item 3 -->
+      <div class="bg-[#111827] rounded-xl overflow-hidden">
+        <button onclick="toggleNews(this)"
+          class="w-full flex justify-between items-center p-4 hover:bg-[#1f2937] transition-all duration-300">
+          <p class="text-left text-lg font-medium">
+            ISRO & ESA sign plan for Network Operation Support for Gaganyaan Missions
+          </p>
+          <span class="arrow transition-transform duration-300">&#x25BC;</span>
+        </button>
+        <div class="news-content hidden px-4 pb-4 text-gray-300 text-sm">
+          This collaboration enables efficient ground tracking for India’s first human spaceflight mission.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="highlights">
+    <div class="section-title">
+      <h2>Highlights</h2>
+      <hr />
+    </div>
+
+
+    <div class="carousel">
+      <div class="slides fade">
+        <img src="image.png" alt="Slide 1">
+        <div class="caption">Indian Astronomy and Astrophysics Community</div>
+      </div>
+      <div class="slides fade">
+        <img src="image copy.png" alt="Slide 2">
+        <div class="caption">Mega Science Vision 2035</div>
+      </div>
+
+      <div class="slides fade">
+        <img src="image copy 2.png" alt="Slide 3">
+        <div class="caption">Mega Science Vision 2035</div>
+      </div>
+      <!-- Add more slides here -->
+
+      <a class="prev" onclick="plusSlides(-1)">❮</a>
+      <a class="next" onclick="plusSlides(1)">❯</a>
+    </div>
+  </section>
+
+  <section id="recent-updates">
+    <h2 class="section-heading">Recent Updates</h2>
+    <div class="updates-container">
+      <div class="update-card">
+        <img src="pslvc61_recent.jpg" alt="Update Image">
+        <div class="card-info">
+          <h3>CPSLV-C61 / EOS-09 Mission</h3>
+          <h3 class="info">Launched on: May 18, 2025</h3>
+          <p class="infos">More on PSLV-C61 / EOS-09 Mission.</p>
+        </div>
+      </div>
+      <div class="update-card">
+        <img src="gslvf15_rec.png" alt="Update Image">
+        <div class="card-info">
+          <h3>GSLV-F15 / NVS-02 MISSION</h3>
+          <h3 class="info">Launched on: January 29, 2025</h3>
+          <p class="infos">More on GSLV-F15 / NVS-02</p>
+        </div>
+      </div>
+
+      <div class="update-card">
+        <img src="spadex_rec.png.webp" alt="Update Image">
+        <div class="card-info">
+          <h3>PSLV C60/SPADEX Mission</h3>
+          <h3 class="info">Launched on: December 30, 2024</h3>
+          <p class="infos">More on PSLV C60/SPADEX</p>
+        </div>
+      </div>
+
+      <div class="update-card">
+        <img src="pslv_c59_rec.png.webp" alt="Update Image">
+        <div class="card-info">
+          <h3>PPSLV-C59/PROBA-3 Mission</h3>
+          <h3 class="info">Launched on: December 05, 2024</h3>
+          <p class="infos">More on PSLV-C59/PROBA-3</p>
+        </div>
+      </div>
+   
+    </div>
+  </section>
+
+
+
+  <footer id="contact" class="footer">
+  <div class="footer-row top-row">
+    <div class="footer-col address">
+      <h3>ISRO Headquarters</h3>
+      <p>Antariksh Bhavan, New BEL Road<br>Bengaluru-560 094</p>
+      <p><strong>Phone:</strong> +91 80 22172294 / 96</p>
+      <p><strong>Email:</strong> isropr[at]isro[dot]gov[dot]in</p>
+    </div>
+
+    <div class="footer-col quick-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">RTI</a></li>
+        <li><a href="#">Feedback</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Website Policy</a></li>
+        <li><a href="#">Copyright Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col policies">
+      <h3>Policies & Info</h3>
+      <ul>
+        <li><a href="#">Hyper Linking Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Archives</a></li>
+        <li><a href="#">Web Information Manager</a></li>
+        <li><a href="#">Space Policy</a></li>
+        <li><a href="#">Parliament Questions</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-row mid-row">
+    <div class="footer-col additional-links">
+      <h3>Other Links</h3>
+      <ul>
+        <li><a href="#">PIB</a></li>
+        <li><a href="#">e-Saral Hindi Vakyakosh</a></li>
+        <li><a href="#">Related Links</a></li>
+        <li><a href="#">Check Your 7th CPC Pension</a></li>
+        <li><a href="#">Pensioners' Portal</a></li>
+        <li><a href="#">Site Map</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-row bottom-row">
+    <p>&copy; 2025 ISRO. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
